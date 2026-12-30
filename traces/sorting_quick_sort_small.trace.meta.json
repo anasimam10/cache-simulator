@@ -1,0 +1,33 @@
+{
+  "workload_id": "sorting",
+  "workload_name": "Sorting Algorithms",
+  "variant_id": "quick_sort",
+  "variant_name": "Quick Sort",
+  "category": "A",
+  "size_label": "N=50,000",
+  "input_params": {
+    "array_length": 50000,
+    "element_size_bytes": 8,
+    "array_bytes": 400000,
+    "total_working_set_bytes": 400000,
+    "is_scaled": true,
+    "sampled_accesses": 250000,
+    "expected_reads": 1300934,
+    "expected_writes": 903800,
+    "expected_total_accesses": 2204734,
+    "seed": 2026,
+    "verified_sorted": true
+  },
+  "trace_length": 250000,
+  "reads": 153914,
+  "writes": 96086,
+  "unique_addresses": 50000,
+  "min_address_hex": "0x20000000",
+  "max_address_hex": "0x20061A78",
+  "addressing_model": "Contiguous int64 (8 B/element) virtual array region at 0x20000000 (plus 4 KB-aligned auxiliary buffer for Merge Sort). Every comparison read and swap/copy write is recorded from actual algorithm execution.",
+  "expected_locality": "In-place execution keeps the working set half the size of Merge Sort (N * 8 B), yielding strong temporal locality once recursive partitions fit inside the cache. During partitioning, scans are mostly sequential from left-to-right (or converging ends), though non-contiguous pivot swaps add moderate cache misses at the top recursion levels.",
+  "saved_lines": 2000,
+  "expected_total_accesses": 2204734,
+  "is_sample": true,
+  "trace_type": "SAMPLE"
+}

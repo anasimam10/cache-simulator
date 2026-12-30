@@ -1,0 +1,33 @@
+{
+  "workload_id": "search",
+  "workload_name": "Linear Search vs. Binary Search",
+  "variant_id": "linear_search",
+  "variant_name": "Linear Search",
+  "category": "B",
+  "size_label": "N=100,000 (120 queries)",
+  "input_params": {
+    "array_length": 100000,
+    "num_queries": 120,
+    "element_size_bytes": 8,
+    "array_bytes": 800000,
+    "found_count": 90,
+    "is_scaled": true,
+    "sampled_accesses": 288727,
+    "expected_reads": 6714560,
+    "expected_writes": 0,
+    "expected_total_accesses": 6714560,
+    "seed": 2026
+  },
+  "trace_length": 288727,
+  "reads": 288727,
+  "writes": 0,
+  "unique_addresses": 84831,
+  "min_address_hex": "0x40000000",
+  "max_address_hex": "0x400A5AF0",
+  "addressing_model": "Sorted contiguous int64 array (8 B/element, 781 KB) at 0x40000000 queried with 120 identical deterministic targets (75% hit, 25% miss).",
+  "expected_locality": "Very high spatial locality because each search scans sequentially from index 0 forward (stride = 8 B), packing many elements into every cache line. Temporal locality is moderate on repeated queries over the front half of the array, unless the array exceeds cache capacity and evicts earlier blocks.",
+  "saved_lines": 2000,
+  "expected_total_accesses": 6714560,
+  "is_sample": true,
+  "trace_type": "SAMPLE"
+}

@@ -1,0 +1,9 @@
+anomaly,workload_id,variant_id,size_label,capacity_bytes,block_size_bytes,associativity,organization,replacement_policy,num_sets,num_lines,total_accesses,hits,misses,hit_rate,miss_rate,hit_rate_pct,miss_rate_pct,reads,writes,evictions,compulsory_misses,capacity_misses,conflict_misses,amat_cycles
+block_size_paradox,array_vs_list,linked_list,"N=8,192 (4 passes)",4096,16,4,4-Way Set-Associative,LRU,64,256,65536,0,65536,0.0,1.0,0.0,100.0,65536,0,65408,16384,49152,0,51.0
+block_size_paradox,array_vs_list,linked_list,"N=8,192 (4 passes)",4096,32,4,4-Way Set-Associative,LRU,32,128,65536,32768,32768,0.5,0.5,50.0,50.0,65536,0,32704,8192,24576,0,26.0
+block_size_paradox,array_vs_list,linked_list,"N=8,192 (4 passes)",4096,64,4,4-Way Set-Associative,LRU,16,64,65536,32768,32768,0.5,0.5,50.0,50.0,65536,0,32704,8192,24576,0,26.0
+block_size_paradox,array_vs_list,linked_list,"N=8,192 (4 passes)",4096,128,4,4-Way Set-Associative,LRU,8,32,65536,32768,32768,0.5,0.5,50.0,50.0,65536,0,32736,8192,24576,0,26.0
+block_size_paradox,array_vs_list,array,"N=8,192 (4 passes)",4096,16,4,4-Way Set-Associative,LRU,64,256,32768,16384,16384,0.5,0.5,50.0,50.0,32768,0,16128,4096,12288,0,26.0
+block_size_paradox,array_vs_list,array,"N=8,192 (4 passes)",4096,32,4,4-Way Set-Associative,LRU,32,128,32768,24576,8192,0.75,0.25,75.0,25.0,32768,0,8064,2048,6144,0,13.5
+block_size_paradox,array_vs_list,array,"N=8,192 (4 passes)",4096,64,4,4-Way Set-Associative,LRU,16,64,32768,28672,4096,0.875,0.125,87.5,12.5,32768,0,4032,1024,3072,0,7.25
+block_size_paradox,array_vs_list,array,"N=8,192 (4 passes)",4096,128,4,4-Way Set-Associative,LRU,8,32,32768,30720,2048,0.9375,0.0625,93.75,6.25,32768,0,2016,512,1536,0,4.125

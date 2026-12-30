@@ -1,0 +1,33 @@
+{
+  "workload_id": "sorting",
+  "workload_name": "Sorting Algorithms",
+  "variant_id": "merge_sort",
+  "variant_name": "Merge Sort",
+  "category": "A",
+  "size_label": "N=60,000",
+  "input_params": {
+    "array_length": 60000,
+    "element_size_bytes": 8,
+    "array_bytes": 480000,
+    "total_working_set_bytes": 960000,
+    "is_scaled": true,
+    "sampled_accesses": 250000,
+    "expected_reads": 2786125,
+    "expected_writes": 1908928,
+    "expected_total_accesses": 4695053,
+    "seed": 2026,
+    "verified_sorted": true
+  },
+  "trace_length": 250000,
+  "reads": 147645,
+  "writes": 102355,
+  "unique_addresses": 9096,
+  "min_address_hex": "0x20000000",
+  "max_address_hex": "0x2007EE18",
+  "addressing_model": "Contiguous int64 (8 B/element) virtual array region at 0x20000000 (plus 4 KB-aligned auxiliary buffer for Merge Sort). Every comparison read and swap/copy write is recorded from actual algorithm execution.",
+  "expected_locality": "Strong sequential spatial locality during the merge phase, as left/right subarrays and the destination buffer are scanned linearly. However, it uses an auxiliary buffer that doubles the working-set footprint (2x N * 8 B), creating higher capacity pressure and copy traffic compared to in-place sorting.",
+  "saved_lines": 2000,
+  "expected_total_accesses": 4695053,
+  "is_sample": true,
+  "trace_type": "SAMPLE"
+}

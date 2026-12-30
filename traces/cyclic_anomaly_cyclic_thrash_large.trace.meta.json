@@ -1,0 +1,26 @@
+{
+  "workload_id": "cyclic_anomaly",
+  "workload_name": "Anomaly Showcase (Cyclic & Belady)",
+  "variant_id": "cyclic_thrash",
+  "variant_name": "Cyclic LRU Thrashing",
+  "category": "Anomaly",
+  "size_label": "17 blocks x 500 passes",
+  "input_params": {
+    "cycle_blocks": 17,
+    "block_stride_bytes": 64,
+    "passes": 500,
+    "checksum": 680000
+  },
+  "trace_length": 8500,
+  "reads": 8500,
+  "writes": 0,
+  "unique_addresses": 17,
+  "min_address_hex": "0x50000000",
+  "max_address_hex": "0x50000400",
+  "addressing_model": "Ring-buffer loop scanning 17 elements spaced by 64 B (one element per cache line) for 500 consecutive passes.",
+  "expected_locality": "Classic LRU thrashing pattern: a program cycles sequentially through K distinct cache-line-aligned blocks (e.g., K = 17 blocks against a 16-line cache). Because every block is evicted right before it is needed again, LRU suffers a catastrophic 0% hit rate\u2014worse than Random replacement!",
+  "saved_lines": 8500,
+  "expected_total_accesses": 8500,
+  "is_sample": false,
+  "trace_type": "FULL"
+}

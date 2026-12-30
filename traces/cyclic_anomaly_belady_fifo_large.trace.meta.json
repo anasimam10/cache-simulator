@@ -1,0 +1,40 @@
+{
+  "workload_id": "cyclic_anomaly",
+  "workload_name": "Anomaly Showcase (Cyclic & Belady)",
+  "variant_id": "belady_fifo",
+  "variant_name": "Belady's FIFO Anomaly",
+  "category": "Anomaly",
+  "size_label": "12-step pattern x 500 passes",
+  "input_params": {
+    "pattern": [
+      0,
+      1,
+      2,
+      3,
+      0,
+      1,
+      4,
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "unique_blocks": 5,
+    "block_stride_bytes": 64,
+    "passes": 500,
+    "checksum": 610500
+  },
+  "trace_length": 6000,
+  "reads": 6000,
+  "writes": 0,
+  "unique_addresses": 5,
+  "min_address_hex": "0x50000000",
+  "max_address_hex": "0x50000100",
+  "addressing_model": "Indexed lookup loop reading 5 distinct slots spaced by 64 B in repeating schedule [0,1,2,3,0,1,4,0,1,2,3,4] over 500 iterations.",
+  "expected_locality": "Demonstrates Belady's Anomaly under FIFO: a real ring-buffer pattern (period 12 repeating [0,1,2,3,0,1,4,0,1,2,3,4]) executed across many passes. With FIFO replacement, a 3-line cache produces FEWER misses than a 4-line cache\u2014violating the intuition that larger cache capacity always helps!",
+  "saved_lines": 6000,
+  "expected_total_accesses": 6000,
+  "is_sample": false,
+  "trace_type": "FULL"
+}

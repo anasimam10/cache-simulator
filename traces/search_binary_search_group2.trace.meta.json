@@ -1,0 +1,33 @@
+{
+  "workload_id": "search",
+  "workload_name": "Linear Search vs. Binary Search",
+  "variant_id": "binary_search",
+  "variant_name": "Binary Search",
+  "category": "B",
+  "size_label": "N=75,000 (120 queries)",
+  "input_params": {
+    "array_length": 75000,
+    "num_queries": 120,
+    "element_size_bytes": 8,
+    "array_bytes": 600000,
+    "found_count": 90,
+    "is_scaled": false,
+    "sampled_accesses": 1859,
+    "expected_reads": 1859,
+    "expected_writes": 0,
+    "expected_total_accesses": 1859,
+    "seed": 2026
+  },
+  "trace_length": 1859,
+  "reads": 1859,
+  "writes": 0,
+  "unique_addresses": 1029,
+  "min_address_hex": "0x40000918",
+  "max_address_hex": "0x40091570",
+  "addressing_model": "Sorted contiguous int64 array (8 B/element, 585 KB) at 0x40000000 queried with 120 identical deterministic targets (75% hit, 25% miss).",
+  "expected_locality": "Very low spatial locality because successive probes jump across distant halves of the array (stride halves each step), rarely reusing adjacent elements in the same block. However, temporal locality is surprisingly high because EVERY query visits the same root and upper tree-level indices!",
+  "saved_lines": 1859,
+  "expected_total_accesses": 1859,
+  "is_sample": false,
+  "trace_type": "FULL"
+}

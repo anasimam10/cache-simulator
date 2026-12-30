@@ -1,0 +1,4 @@
+anomaly,workload_id,variant_id,policy_key,capacity_bytes,block_size_bytes,associativity,organization,replacement_policy,num_sets,num_lines,total_accesses,hits,misses,hit_rate,miss_rate,hit_rate_pct,miss_rate_pct,reads,writes,evictions,compulsory_misses,capacity_misses,conflict_misses,amat_cycles
+cyclic_lru_thrashing,cyclic_anomaly,cyclic_thrash,LRU,1024,64,16,Fully Associative,LRU,1,16,3400,0,3400,0.0,1.0,0.0,100.0,3400,0,3384,0,0,0,51.0
+cyclic_lru_thrashing,cyclic_anomaly,cyclic_thrash,FIFO,1024,64,16,Fully Associative,FIFO,1,16,3400,0,3400,0.0,1.0,0.0,100.0,3400,0,3384,0,0,0,51.0
+cyclic_lru_thrashing,cyclic_anomaly,cyclic_thrash,RANDOM,1024,64,16,Fully Associative,RANDOM,1,16,3400,2974,426,0.874706,0.125294,87.4706,12.5294,3400,0,410,0,0,0,7.2647

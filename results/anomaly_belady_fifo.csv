@@ -1,0 +1,6 @@
+lines,capacity_bytes,policy,total_accesses,hits,misses,hit_rate_pct,miss_rate_pct
+2,128,FIFO,2400,0,2400,0.0,100.0
+3,192,FIFO,2400,600,1800,25.0,75.0
+4,256,FIFO,2400,400,2000,16.6667,83.3333
+5,320,FIFO,2400,2395,5,99.7917,0.2083
+6,384,FIFO,2400,2395,5,99.7917,0.2083

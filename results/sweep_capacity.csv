@@ -1,0 +1,65 @@
+workload_id,variant_id,variant_label,category,size_id,size_label,sweep,capacity_bytes,block_size_bytes,associativity,organization,replacement_policy,num_sets,num_lines,total_accesses,hits,misses,hit_rate,miss_rate,hit_rate_pct,miss_rate_pct,reads,writes,evictions,compulsory_misses,capacity_misses,conflict_misses,amat_cycles
+matrix_mult,ijk,MatMul ijk,A,small,32x32,capacity,1024,64,4,4-Way Set-Associative,LRU,4,16,131072,96960,34112,0.739746,0.260254,73.9746,26.0254,98304,32768,34096,0,0,0,14.0127
+matrix_mult,ijk,MatMul ijk,A,small,32x32,capacity,4096,64,4,4-Way Set-Associative,LRU,16,64,131072,97016,34056,0.740173,0.259827,74.0173,25.9827,98304,32768,33992,0,0,0,13.9913
+matrix_mult,ijk,MatMul ijk,A,small,32x32,capacity,16384,64,4,4-Way Set-Associative,LRU,64,256,131072,130688,384,0.99707,0.00293,99.707,0.293,98304,32768,128,0,0,0,1.1465
+matrix_mult,ijk,MatMul ijk,A,small,32x32,capacity,65536,64,4,4-Way Set-Associative,LRU,256,1024,131072,130688,384,0.99707,0.00293,99.707,0.293,98304,32768,0,0,0,0,1.1465
+matrix_mult,ijk,MatMul ijk,A,large,64x64,capacity,1024,64,4,4-Way Set-Associative,LRU,4,16,1048576,776576,272000,0.740601,0.259399,74.0601,25.9399,786432,262144,271984,1536,270464,0,13.97
+matrix_mult,ijk,MatMul ijk,A,large,64x64,capacity,4096,64,4,4-Way Set-Associative,LRU,16,64,1048576,780928,267648,0.744751,0.255249,74.4751,25.5249,786432,262144,267584,1536,266112,0,13.7625
+matrix_mult,ijk,MatMul ijk,A,large,64x64,capacity,16384,64,4,4-Way Set-Associative,LRU,64,256,1048576,781176,267400,0.744987,0.255013,74.4987,25.5013,786432,262144,267144,1536,32256,233608,13.7506
+matrix_mult,ijk,MatMul ijk,A,large,64x64,capacity,65536,64,4,4-Way Set-Associative,LRU,256,1024,1048576,1047040,1536,0.998535,0.001465,99.8535,0.1465,786432,262144,512,1536,0,0,1.0732
+matrix_mult,ikj,MatMul ikj,A,small,32x32,capacity,1024,64,4,4-Way Set-Associative,LRU,4,16,131072,126720,4352,0.966797,0.033203,96.6797,3.3203,98304,32768,4336,0,0,0,2.6602
+matrix_mult,ikj,MatMul ikj,A,small,32x32,capacity,4096,64,4,4-Way Set-Associative,LRU,16,64,131072,126720,4352,0.966797,0.033203,96.6797,3.3203,98304,32768,4288,0,0,0,2.6602
+matrix_mult,ikj,MatMul ikj,A,small,32x32,capacity,16384,64,4,4-Way Set-Associative,LRU,64,256,131072,130688,384,0.99707,0.00293,99.707,0.293,98304,32768,128,0,0,0,1.1465
+matrix_mult,ikj,MatMul ikj,A,small,32x32,capacity,65536,64,4,4-Way Set-Associative,LRU,256,1024,131072,130688,384,0.99707,0.00293,99.707,0.293,98304,32768,0,0,0,0,1.1465
+matrix_mult,ikj,MatMul ikj,A,large,64x64,capacity,1024,64,4,4-Way Set-Associative,LRU,4,16,1048576,1005888,42688,0.95929,0.04071,95.929,4.071,786432,262144,42672,1536,41152,0,3.0355
+matrix_mult,ikj,MatMul ikj,A,large,64x64,capacity,4096,64,4,4-Way Set-Associative,LRU,16,64,1048576,1014784,33792,0.967773,0.032227,96.7773,3.2227,786432,262144,33728,1536,32256,0,2.6113
+matrix_mult,ikj,MatMul ikj,A,large,64x64,capacity,16384,64,4,4-Way Set-Associative,LRU,64,256,1048576,1014784,33792,0.967773,0.032227,96.7773,3.2227,786432,262144,33536,1536,32256,0,2.6113
+matrix_mult,ikj,MatMul ikj,A,large,64x64,capacity,65536,64,4,4-Way Set-Associative,LRU,256,1024,1048576,1047040,1536,0.998535,0.001465,99.8535,0.1465,786432,262144,512,1536,0,0,1.0732
+sorting,merge_sort,Merge Sort,A,small,"N=2,048",capacity,1024,64,4,4-Way Set-Associative,LRU,4,16,110009,104415,5594,0.94915,0.05085,94.915,5.085,64953,45056,5578,0,0,0,3.5425
+sorting,merge_sort,Merge Sort,A,small,"N=2,048",capacity,4096,64,4,4-Way Set-Associative,LRU,16,64,110009,106465,3544,0.967784,0.032216,96.7784,3.2216,64953,45056,3480,0,0,0,2.6108
+sorting,merge_sort,Merge Sort,A,small,"N=2,048",capacity,16384,64,4,4-Way Set-Associative,LRU,64,256,110009,108532,1477,0.986574,0.013426,98.6574,1.3426,64953,45056,1221,0,0,0,1.6713
+sorting,merge_sort,Merge Sort,A,small,"N=2,048",capacity,65536,64,4,4-Way Set-Associative,LRU,256,1024,110009,109497,512,0.995346,0.004654,99.5346,0.4654,64953,45056,0,0,0,0,1.2327
+sorting,merge_sort,Merge Sort,A,large,"N=8,192",capacity,1024,64,4,4-Way Set-Associative,LRU,4,16,522053,491480,30573,0.941437,0.058563,94.1437,5.8563,309061,212992,30557,2048,28525,0,3.9282
+sorting,merge_sort,Merge Sort,A,large,"N=8,192",capacity,4096,64,4,4-Way Set-Associative,LRU,16,64,522053,499651,22402,0.957089,0.042911,95.7089,4.2911,309061,212992,22338,2048,20354,0,3.1456
+sorting,merge_sort,Merge Sort,A,large,"N=8,192",capacity,16384,64,4,4-Way Set-Associative,LRU,64,256,522053,507855,14198,0.972804,0.027196,97.2804,2.7196,309061,212992,13942,2048,12150,0,2.3598
+sorting,merge_sort,Merge Sort,A,large,"N=8,192",capacity,65536,64,4,4-Way Set-Associative,LRU,256,1024,522053,516146,5907,0.988685,0.011315,98.8685,1.1315,309061,212992,4883,2048,3859,0,1.5657
+sorting,quick_sort,Quick Sort,A,small,"N=2,048",capacity,1024,64,4,4-Way Set-Associative,LRU,4,16,58841,57062,1779,0.969766,0.030234,96.9766,3.0234,34987,23854,1763,0,0,0,2.5117
+sorting,quick_sort,Quick Sort,A,small,"N=2,048",capacity,4096,64,4,4-Way Set-Associative,LRU,16,64,58841,57909,932,0.984161,0.015839,98.4161,1.5839,34987,23854,868,0,0,0,1.792
+sorting,quick_sort,Quick Sort,A,small,"N=2,048",capacity,16384,64,4,4-Way Set-Associative,LRU,64,256,58841,58585,256,0.995649,0.004351,99.5649,0.4351,34987,23854,0,0,0,0,1.2175
+sorting,quick_sort,Quick Sort,A,small,"N=2,048",capacity,65536,64,4,4-Way Set-Associative,LRU,256,1024,58841,58585,256,0.995649,0.004351,99.5649,0.4351,34987,23854,0,0,0,0,1.2175
+sorting,quick_sort,Quick Sort,A,large,"N=8,192",capacity,1024,64,4,4-Way Set-Associative,LRU,4,16,297551,286229,11322,0.961949,0.038051,96.1949,3.8051,174763,122788,11306,1024,10279,19,2.9025
+sorting,quick_sort,Quick Sort,A,large,"N=8,192",capacity,4096,64,4,4-Way Set-Associative,LRU,16,64,297551,289907,7644,0.97431,0.02569,97.431,2.569,174763,122788,7580,1024,6616,4,2.2845
+sorting,quick_sort,Quick Sort,A,large,"N=8,192",capacity,16384,64,4,4-Way Set-Associative,LRU,64,256,297551,293312,4239,0.985754,0.014246,98.5754,1.4246,174763,122788,3983,1024,3215,0,1.7123
+sorting,quick_sort,Quick Sort,A,large,"N=8,192",capacity,65536,64,4,4-Way Set-Associative,LRU,256,1024,297551,296527,1024,0.996559,0.003441,99.6559,0.3441,174763,122788,0,1024,0,0,1.1721
+array_vs_list,array,Array Traversal,B,small,"N=2,048 (6 passes)",capacity,1024,64,4,4-Way Set-Associative,LRU,4,16,12288,10752,1536,0.875,0.125,87.5,12.5,12288,0,1520,0,0,0,7.25
+array_vs_list,array,Array Traversal,B,small,"N=2,048 (6 passes)",capacity,4096,64,4,4-Way Set-Associative,LRU,16,64,12288,10752,1536,0.875,0.125,87.5,12.5,12288,0,1472,0,0,0,7.25
+array_vs_list,array,Array Traversal,B,small,"N=2,048 (6 passes)",capacity,16384,64,4,4-Way Set-Associative,LRU,64,256,12288,12032,256,0.979167,0.020833,97.9167,2.0833,12288,0,0,0,0,0,2.0417
+array_vs_list,array,Array Traversal,B,small,"N=2,048 (6 passes)",capacity,65536,64,4,4-Way Set-Associative,LRU,256,1024,12288,12032,256,0.979167,0.020833,97.9167,2.0833,12288,0,0,0,0,0,2.0417
+array_vs_list,array,Array Traversal,B,large,"N=8,192 (4 passes)",capacity,1024,64,4,4-Way Set-Associative,LRU,4,16,32768,28672,4096,0.875,0.125,87.5,12.5,32768,0,4080,1024,3072,0,7.25
+array_vs_list,array,Array Traversal,B,large,"N=8,192 (4 passes)",capacity,4096,64,4,4-Way Set-Associative,LRU,16,64,32768,28672,4096,0.875,0.125,87.5,12.5,32768,0,4032,1024,3072,0,7.25
+array_vs_list,array,Array Traversal,B,large,"N=8,192 (4 passes)",capacity,16384,64,4,4-Way Set-Associative,LRU,64,256,32768,28672,4096,0.875,0.125,87.5,12.5,32768,0,3840,1024,3072,0,7.25
+array_vs_list,array,Array Traversal,B,large,"N=8,192 (4 passes)",capacity,65536,64,4,4-Way Set-Associative,LRU,256,1024,32768,31744,1024,0.96875,0.03125,96.875,3.125,32768,0,0,1024,0,0,2.5625
+array_vs_list,linked_list,Linked List Traversal,B,small,"N=2,048 (6 passes)",capacity,1024,64,4,4-Way Set-Associative,LRU,4,16,24576,12288,12288,0.5,0.5,50.0,50.0,24576,0,12272,0,0,0,26.0
+array_vs_list,linked_list,Linked List Traversal,B,small,"N=2,048 (6 passes)",capacity,4096,64,4,4-Way Set-Associative,LRU,16,64,24576,12288,12288,0.5,0.5,50.0,50.0,24576,0,12224,0,0,0,26.0
+array_vs_list,linked_list,Linked List Traversal,B,small,"N=2,048 (6 passes)",capacity,16384,64,4,4-Way Set-Associative,LRU,64,256,24576,12288,12288,0.5,0.5,50.0,50.0,24576,0,12032,0,0,0,26.0
+array_vs_list,linked_list,Linked List Traversal,B,small,"N=2,048 (6 passes)",capacity,65536,64,4,4-Way Set-Associative,LRU,256,1024,24576,12523,12053,0.509562,0.490438,50.9562,49.0438,24576,0,11030,0,0,0,25.5219
+array_vs_list,linked_list,Linked List Traversal,B,large,"N=8,192 (4 passes)",capacity,1024,64,4,4-Way Set-Associative,LRU,4,16,65536,32768,32768,0.5,0.5,50.0,50.0,65536,0,32752,8192,24576,0,26.0
+array_vs_list,linked_list,Linked List Traversal,B,large,"N=8,192 (4 passes)",capacity,4096,64,4,4-Way Set-Associative,LRU,16,64,65536,32768,32768,0.5,0.5,50.0,50.0,65536,0,32704,8192,24576,0,26.0
+array_vs_list,linked_list,Linked List Traversal,B,large,"N=8,192 (4 passes)",capacity,16384,64,4,4-Way Set-Associative,LRU,64,256,65536,32768,32768,0.5,0.5,50.0,50.0,65536,0,32512,8192,24576,0,26.0
+array_vs_list,linked_list,Linked List Traversal,B,large,"N=8,192 (4 passes)",capacity,65536,64,4,4-Way Set-Associative,LRU,256,1024,65536,32768,32768,0.5,0.5,50.0,50.0,65536,0,31744,8192,24576,0,26.0
+search,linear_search,Linear Search,B,small,"N=4,096 (120 queries)",capacity,1024,64,4,4-Way Set-Associative,LRU,4,16,275316,240897,34419,0.874984,0.125016,87.4984,12.5016,275316,0,34403,0,0,0,7.2508
+search,linear_search,Linear Search,B,small,"N=4,096 (120 queries)",capacity,4096,64,4,4-Way Set-Associative,LRU,16,64,275316,241175,34141,0.875993,0.124007,87.5993,12.4007,275316,0,34077,0,0,0,7.2003
+search,linear_search,Linear Search,B,small,"N=4,096 (120 queries)",capacity,16384,64,4,4-Way Set-Associative,LRU,64,256,275316,248790,26526,0.903653,0.096347,90.3653,9.6347,275316,0,26270,0,0,0,5.8174
+search,linear_search,Linear Search,B,small,"N=4,096 (120 queries)",capacity,65536,64,4,4-Way Set-Associative,LRU,256,1024,275316,274805,511,0.998144,0.001856,99.8144,0.1856,275316,0,0,0,0,0,1.0928
+search,linear_search,Linear Search,B,large,"N=16,384 (120 queries)",capacity,1024,64,4,4-Way Set-Associative,LRU,4,16,1100986,963321,137665,0.874962,0.125038,87.4962,12.5038,1100986,0,137649,2042,135623,0,7.2519
+search,linear_search,Linear Search,B,large,"N=16,384 (120 queries)",capacity,4096,64,4,4-Way Set-Associative,LRU,16,64,1100986,963488,137498,0.875114,0.124886,87.5114,12.4886,1100986,0,137434,2042,135456,0,7.2443
+search,linear_search,Linear Search,B,large,"N=16,384 (120 queries)",capacity,16384,64,4,4-Way Set-Associative,LRU,64,256,1100986,964605,136381,0.876128,0.123872,87.6128,12.3872,1100986,0,136125,2042,134339,0,7.1936
+search,linear_search,Linear Search,B,large,"N=16,384 (120 queries)",capacity,65536,64,4,4-Way Set-Associative,LRU,256,1024,1100986,995105,105881,0.903831,0.096169,90.3831,9.6169,1100986,0,104857,2042,103839,0,5.8085
+search,binary_search,Binary Search,B,small,"N=4,096 (120 queries)",capacity,1024,64,4,4-Way Set-Associative,LRU,4,16,1356,285,1071,0.210177,0.789823,21.0177,78.9823,1356,0,1055,0,0,0,40.4912
+search,binary_search,Binary Search,B,small,"N=4,096 (120 queries)",capacity,4096,64,4,4-Way Set-Associative,LRU,16,64,1356,334,1022,0.246313,0.753687,24.6313,75.3687,1356,0,958,0,0,0,38.6844
+search,binary_search,Binary Search,B,small,"N=4,096 (120 queries)",capacity,16384,64,4,4-Way Set-Associative,LRU,64,256,1356,788,568,0.581121,0.418879,58.1121,41.8879,1356,0,356,0,0,0,21.944
+search,binary_search,Binary Search,B,small,"N=4,096 (120 queries)",capacity,65536,64,4,4-Way Set-Associative,LRU,256,1024,1356,1077,279,0.794248,0.205752,79.4248,20.5752,1356,0,0,0,0,0,11.2876
+search,binary_search,Binary Search,B,large,"N=16,384 (120 queries)",capacity,1024,64,4,4-Way Set-Associative,LRU,4,16,1594,290,1304,0.181932,0.818068,18.1932,81.8068,1594,0,1288,486,584,234,41.9034
+search,binary_search,Binary Search,B,large,"N=16,384 (120 queries)",capacity,4096,64,4,4-Way Set-Associative,LRU,16,64,1594,300,1294,0.188206,0.811794,18.8206,81.1794,1594,0,1230,486,326,482,41.5897
+search,binary_search,Binary Search,B,large,"N=16,384 (120 queries)",capacity,16384,64,4,4-Way Set-Associative,LRU,64,256,1594,360,1234,0.225847,0.774153,22.5847,77.4153,1594,0,1017,486,57,691,39.7077
+search,binary_search,Binary Search,B,large,"N=16,384 (120 queries)",capacity,65536,64,4,4-Way Set-Associative,LRU,256,1024,1594,819,775,0.513802,0.486198,51.3802,48.6198,1594,0,357,486,0,289,25.3099

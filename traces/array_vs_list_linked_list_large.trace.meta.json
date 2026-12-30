@@ -1,0 +1,28 @@
+{
+  "workload_id": "array_vs_list",
+  "workload_name": "Array vs. Linked List Traversal",
+  "variant_id": "linked_list",
+  "variant_name": "Linked List (Heap)",
+  "category": "B",
+  "size_label": "N=100,000 (2 passes)",
+  "input_params": {
+    "num_elements": 100000,
+    "passes": 2,
+    "element_size_bytes": 24,
+    "total_working_set_bytes": 2400000,
+    "seed": 2026,
+    "checksum": 997775200
+  },
+  "trace_length": 400000,
+  "reads": 400000,
+  "writes": 0,
+  "unique_addresses": 200000,
+  "min_address_hex": "0x300000C8",
+  "max_address_hex": "0x3249EDD0",
+  "addressing_model": "Actual singly linked list of 100,000 nodes (24 B struct: 8 B header, 8 B value, 8 B next ptr) placed in deterministically shuffled heap slots (spacing 192 B across 37500 KB virtual heap) to reflect fragmented malloc() placement. Each step reads value (+8) and next (+16).",
+  "expected_locality": "Extremely poor spatial locality due to pointer-chasing across non-contiguous, fragmented heap nodes. Each node lookup tends to land on an uncached line, so increasing block size brings almost NO benefit\u2014and at fixed cache capacity can even hurt performance by reducing the total number of cache lines available!",
+  "saved_lines": 400000,
+  "expected_total_accesses": 400000,
+  "is_sample": false,
+  "trace_type": "FULL"
+}

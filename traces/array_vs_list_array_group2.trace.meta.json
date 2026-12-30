@@ -1,0 +1,28 @@
+{
+  "workload_id": "array_vs_list",
+  "workload_name": "Array vs. Linked List Traversal",
+  "variant_id": "array",
+  "variant_name": "Contiguous Array",
+  "category": "B",
+  "size_label": "N=75,000 (2 passes)",
+  "input_params": {
+    "num_elements": 75000,
+    "passes": 2,
+    "element_size_bytes": 8,
+    "total_working_set_bytes": 600000,
+    "seed": 2026,
+    "checksum": 748428184
+  },
+  "trace_length": 150000,
+  "reads": 150000,
+  "writes": 0,
+  "unique_addresses": 75000,
+  "min_address_hex": "0x30000000",
+  "max_address_hex": "0x300927B8",
+  "addressing_model": "Contiguous int64 array (8 B/element) starting at 0x30000000 traversed sequentially for 2 passes.",
+  "expected_locality": "Textbook maximum spatial locality: adjacent 8-byte elements share the same cache line, so a single miss prefetches 2, 4, 8, or 16 elements depending on block size (16 B\u2013128 B). On repeated passes, temporal locality is high if the array fits inside cache; otherwise every pass experiences streaming misses.",
+  "saved_lines": 150000,
+  "expected_total_accesses": 150000,
+  "is_sample": false,
+  "trace_type": "FULL"
+}

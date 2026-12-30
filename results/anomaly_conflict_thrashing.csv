@@ -1,0 +1,11 @@
+anomaly,workload_id,variant_id,assoc_label,capacity_bytes,block_size_bytes,associativity,organization,replacement_policy,num_sets,num_lines,total_accesses,hits,misses,hit_rate,miss_rate,hit_rate_pct,miss_rate_pct,reads,writes,evictions,compulsory_misses,capacity_misses,conflict_misses,amat_cycles
+power_of_2_conflict_thrashing,matrix_mult,ijk,1-way,16384,64,1,Direct-Mapped,FIXED (Direct-Mapped),256,256,1048576,712398,336178,0.679396,0.320604,67.9396,32.0604,786432,262144,335922,1536,32256,302386,17.0302
+power_of_2_conflict_thrashing,matrix_mult,ijk,2-way,16384,64,2,2-Way Set-Associative,LRU,128,256,1048576,777152,271424,0.74115,0.25885,74.115,25.885,786432,262144,271168,1536,32256,237632,13.9425
+power_of_2_conflict_thrashing,matrix_mult,ijk,4-way,16384,64,4,4-Way Set-Associative,LRU,64,256,1048576,781176,267400,0.744987,0.255013,74.4987,25.5013,786432,262144,267144,1536,32256,233608,13.7506
+power_of_2_conflict_thrashing,matrix_mult,ijk,8-way,16384,64,8,8-Way Set-Associative,LRU,32,256,1048576,781296,267280,0.745102,0.254898,74.5102,25.4898,786432,262144,267024,1536,32256,233488,13.7449
+power_of_2_conflict_thrashing,matrix_mult,ijk,Fully,16384,64,256,Fully Associative,LRU,1,256,1048576,1014784,33792,0.967773,0.032227,96.7773,3.2227,786432,262144,33536,1536,32256,0,2.6113
+power_of_2_conflict_thrashing,matrix_mult,ikj,1-way,16384,64,1,Direct-Mapped,FIXED (Direct-Mapped),256,256,1048576,934620,113956,0.891323,0.108677,89.1323,10.8677,786432,262144,113700,1536,32256,80164,6.4338
+power_of_2_conflict_thrashing,matrix_mult,ikj,2-way,16384,64,2,2-Way Set-Associative,LRU,128,256,1048576,1008876,39700,0.962139,0.037861,96.2139,3.7861,786432,262144,39444,1536,32256,5908,2.893
+power_of_2_conflict_thrashing,matrix_mult,ikj,4-way,16384,64,4,4-Way Set-Associative,LRU,64,256,1048576,1014784,33792,0.967773,0.032227,96.7773,3.2227,786432,262144,33536,1536,32256,0,2.6113
+power_of_2_conflict_thrashing,matrix_mult,ikj,8-way,16384,64,8,8-Way Set-Associative,LRU,32,256,1048576,1014784,33792,0.967773,0.032227,96.7773,3.2227,786432,262144,33536,1536,32256,0,2.6113
+power_of_2_conflict_thrashing,matrix_mult,ikj,Fully,16384,64,256,Fully Associative,LRU,1,256,1048576,1014784,33792,0.967773,0.032227,96.7773,3.2227,786432,262144,33536,1536,32256,0,2.6113

@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CacheLab — Configurable Cache Simulator</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 28 28" width="22" height="22" fill="none">
+            <rect x="2" y="2" width="10" height="10" rx="2" fill="currentColor" opacity="0.9"/>
+            <rect x="16" y="2" width="10" height="10" rx="2" fill="#10b981"/>
+            <rect x="2" y="16" width="10" height="10" rx="2" fill="#a78bfa"/>
+            <rect x="16" y="16" width="10" height="10" rx="2" fill="#f59e0b"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">CacheLab</h1>
+          <p class="brand-sub">Configurable Cache Simulator</p>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" role="tablist" aria-label="Primary Views">
+        <button class="nav-tab active" data-tab="simulator" role="tab">Simulator</button>
+        <button class="nav-tab" data-tab="compare" role="tab">Compare</button>
+        <button class="nav-tab" data-tab="experiments" role="tab">Experiments</button>
+        <button class="nav-tab" data-tab="traces" role="tab">Traces</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <span id="statusBadge" class="status-pill">Ready</span>
+        <button id="themeToggle" class="icon-btn" title="Toggle Dark/Light Theme" aria-label="Toggle theme">
+          <span id="themeIcon">☾</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Layout: Sidebar Config + Active View -->
+    <div class="workspace">
+      <aside class="sidebar">
+        <div class="sidebar-section">
+          <div class="section-label">Cache Configuration</div>
+
+          <label class="field">
+            <span>Total Cache Capacity</span>
+            <select id="cfgCapacity">
+              <option value="256">256 B</option>
+              <option value="512">512 B</option>
+              <option value="1024">1 KB</option>
+              <option value="2048">2 KB</option>
+              <option value="4096" selected>4 KB</option>
+              <option value="8192">8 KB</option>
+              <option value="16384">16 KB</option>
+              <option value="32768">32 KB</option>
+              <option value="65536">64 KB</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Block Size</span>
+            <select id="cfgBlockSize">
+              <option value="16">16 B</option>
+              <option value="32">32 B</option>
+              <option value="64" selected>64 B</option>
+              <option value="128">128 B</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Organization / Associativity</span>
+            <select id="cfgAssoc">
+              <option value="1">Direct-Mapped</option>
+              <option value="2">2-Way Set-Associative</option>
+              <option value="4" selected>4-Way Set-Associative</option>
+              <option value="8">8-Way Set-Associative</option>
+              <option value="fully">Fully Associative</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Replacement Policy</span>
+            <select id="cfgPolicy">
+              <option value="LRU" selected>LRU (Least Recently Used)</option>
+              <option value="FIFO">FIFO (First-In, First-Out)</option>
+              <option value="RANDOM">Random Replacement</option>
+            </select>
+            <small id="policyNote" class="hint hidden">Fixed by mapping in Direct-Mapped mode</small>
+          </label>
+
+          <div class="bit-summary-mini" id="sidebarBitSummary">
+            <div><span class="dot dot-tag"></span>Tag <strong id="miniTagBits">22b</strong></div>
+            <div><span class="dot dot-idx"></span>Idx <strong id="miniIdxBits">4b</strong></div>
+            <div><span class="dot dot-off"></span>Off <strong id="miniOffBits">6b</strong></div>
+          </div>
+          <div class="geo-summary" id="sidebarGeoSummary">64 lines · 16 sets · 4 ways/set</div>
+        </div>
+
+        <div class="sidebar-section" style="border-bottom:none;">
+          <div class="section-label">Workload / Trace</div>
+
+          <div class="segmented" role="group" aria-label="Source Mode">
+            <button type="button" class="seg-btn active" data-mode="workload">Workload</button>
+            <button type="button" class="seg-btn" data-mode="custom">Trace File</button>
+          </div>
+
+          <div id="workloadSourceBox">
+            <label class="field">
+              <span>Workload</span>
+              <select id="selWorkload"></select>
+            </label>
+            <label class="field">
+              <span>Variant</span>
+              <select id="selVariant"></select>
+            </label>
+            <label class="field">
+              <span>Input Size</span>
+              <select id="selSize"></select>
+            </label>
+            <label id="customSizeWrap" class="field hidden">
+              <span id="customSizeLabel">Custom Size (N)</span>
+              <input id="selCustomSize" type="number" min="4" max="100000" value="2000" />
+              <small id="customSizeHint" class="muted small"></small>
+            </label>
+          </div>
+
+          <div id="customSourceBox" class="hidden">
+            <label class="field">
+              <span>Paste Trace (`0xHEX` or `R/W 0xHEX`)</span>
+              <textarea id="customTraceInput" rows="7" placeholder="0x1000&#10;0x1004&#10;0x1008&#10;R 0x2000&#10;W 0x1000"></textarea>
+            </label>
+            <div class="btn-row">
+              <label class="btn btn-ghost btn-xs" style="cursor:pointer; width:100%;">
+                Upload .trace / .txt File
+                <input id="traceFileUpload" type="file" accept=".trace,.txt,.csv" class="hidden" />
+              </label>
+            </div>
+            <small id="uploadFileName" class="muted small"></small>
+          </div>
+
+          <button id="runSimBtn" class="btn btn-primary btn-block">
+            Run Simulation
+          </button>
+        </div>
+      </aside>
+
+      <!-- Content Area -->
+      <main class="main-content">
+
+        <!-- TAB 1: SIMULATOR -->
+        <section id="tab-simulator" class="tab-panel active">
+          <div class="panel-header">
+            <div>
+              <h2 id="simTitle">Cache Simulator</h2>
+              <p id="simSubtitle" class="muted">Configure parameters on the left and click Run Simulation.</p>
+            </div>
+            <div class="badge-group" id="simBadges"></div>
+          </div>
+
+          <!-- Required KPI Cards -->
+          <div class="kpi-grid kpi-grid-5">
+            <div class="kpi-card">
+              <div class="kpi-label">Total Accesses</div>
+              <div class="kpi-value mono" id="kpiTotal">—</div>
+              <div class="kpi-sub" id="kpiRW">R: — · W: —</div>
+            </div>
+            <div class="kpi-card accent-hit">
+              <div class="kpi-label">Cache Hits</div>
+              <div class="kpi-value mono" id="kpiHits">—</div>
+              <div class="kpi-sub">Found in cache</div>
+            </div>
+            <div class="kpi-card accent-miss">
+              <div class="kpi-label">Cache Misses</div>
+              <div class="kpi-value mono" id="kpiMisses">—</div>
+              <div class="kpi-sub">Fetched from memory</div>
+            </div>
+            <div class="kpi-card accent-hit">
+              <div class="kpi-label">Hit Rate</div>
+              <div class="kpi-value mono" id="kpiHitRate">—</div>
+              <div class="kpi-sub">Hits / Total</div>
+            </div>
+            <div class="kpi-card accent-miss">
+              <div class="kpi-label">Miss Rate</div>
+              <div class="kpi-value mono" id="kpiMissRate">—</div>
+              <div class="kpi-sub">Misses / Total</div>
+            </div>
+          </div>
+
+          <!-- Byte Address Bit Layout Decoder -->
+          <div class="card">
+            <div class="card-header">
+              <h3>Byte Address Decoder (32-bit)</h3>
+              <span class="mono muted small" id="activeAddrHex">No active access</span>
+            </div>
+            <div class="bit-bar" id="bitFieldBar"></div>
+            <div class="bit-breakdown mono" id="bitFieldValues">
+              <div><span class="pill pill-tag">TAG</span> <span id="valTag">—</span></div>
+              <div><span class="pill pill-idx">SET INDEX</span> <span id="valIdx">—</span></div>
+              <div><span class="pill pill-off">OFFSET</span> <span id="valOff">—</span></div>
+              <div><span class="pill pill-blk">BLOCK ADDR</span> <span id="valBlk">—</span></div>
+            </div>
+          </div>
+
+          <!-- Hit Rate Progression Chart -->
+          <div class="card">
+            <div class="card-header">
+              <h3>Hit Rate Timeline</h3>
+              <div class="legend-inline">
+                <span><i class="swatch" style="background:#38bdf8"></i>Cumulative</span>
+                <span><i class="swatch" style="background:#10b981"></i>Rolling Window</span>
+              </div>
+            </div>
+            <div class="canvas-wrap"><canvas id="timelineCanvas" height="210"></canvas></div>
+          </div>
+
+          <!-- Step-by-Step Cache Visualizer -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3>Step-by-Step Cache Accesses</h3>
+                <span class="muted small">Inspect tag, set index, hit/miss, and replacement updates (first <span id="stepMaxLabel">150</span> accesses)</span>
+              </div>
+              <div class="step-controls">
+                <button id="stepResetBtn" class="btn btn-ghost btn-xs" title="Reset">⏮</button>
+                <button id="stepPrevBtn" class="btn btn-ghost btn-xs" title="Previous Step">◀</button>
+                <button id="stepPlayBtn" class="btn btn-primary btn-xs">▶ Play</button>
+                <button id="stepNextBtn" class="btn btn-ghost btn-xs" title="Next Step">▶|</button>
+                <span class="mono step-counter" id="stepCounter">0 / 0</span>
+              </div>
+            </div>
+
+            <div class="step-layout">
+              <div class="step-feed" id="stepFeed"></div>
+              <div class="step-cache-view">
+                <div class="step-banner" id="stepBanner">Run a simulation to step through cache accesses.</div>
+                <div class="ways-grid" id="waysGrid"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 2: COMPARE (Direct dropdown selection!) -->
+        <section id="tab-compare" class="tab-panel">
+          <div class="panel-header">
+            <div>
+              <h2>Compare Algorithm Variants</h2>
+              <p class="muted">Select any workload and input size below to compare both implementations on the exact same dataset.</p>
+            </div>
+          </div>
+
+          <div class="card cmp-controls-bar">
+            <label class="field">
+              <span>Workload to Compare</span>
+              <select id="cmpWorkload"></select>
+            </label>
+            <label class="field">
+              <span>Input Size</span>
+              <select id="cmpSize"></select>
+            </label>
+            <label id="cmpCustomSizeWrap" class="field hidden">
+              <span id="cmpCustomSizeLabel">Custom Size (N)</span>
+              <input id="cmpCustomSize" type="number" min="4" max="100000" value="2000" />
+            </label>
+            <button id="runCompareBtn" class="btn btn-primary">Run Comparison</button>
+          </div>
+
+          <div id="compareContent" class="hidden">
+            <div class="compare-cards">
+              <div class="card cmp-card" id="cmpCardA"></div>
+              <div class="cmp-vs" id="cmpWinnerBadge">VS</div>
+              <div class="card cmp-card" id="cmpCardB"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header"><h3>Hit Rate &amp; Miss Rate Comparison</h3></div>
+              <div class="canvas-wrap"><canvas id="cmpBarCanvas" height="250"></canvas></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 3: EXPERIMENTS (4 Required Sweeps + Counter-Intuitive Case) -->
+        <section id="tab-experiments" class="tab-panel">
+          <div class="panel-header">
+            <div>
+              <h2>Experimental Evaluation</h2>
+              <p class="muted">Precomputed results investigating cache capacity, block size, associativity, and replacement policies.</p>
+            </div>
+            <div class="controls-inline">
+              <select id="expSizeFilter" class="mini-select">
+                <option value="large" selected>Large Input</option>
+                <option value="small">Small Input</option>
+              </select>
+              <a class="btn btn-ghost btn-sm" href="/api/csv/all_experiments.csv">Download CSV ↓</a>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header">
+                <h3>1. Cache Capacity (64 B, 4-Way LRU)</h3>
+                <a class="csv-link" href="/api/csv/sweep_capacity.csv">CSV ↓</a>
+              </div>
+              <div class="canvas-wrap"><canvas id="expCapCanvas" height="250"></canvas></div>
+            </div>
+            <div class="card">
+              <div class="card-header">
+                <h3>2. Block Size (4 KB, 4-Way LRU)</h3>
+                <a class="csv-link" href="/api/csv/sweep_block_size.csv">CSV ↓</a>
+              </div>
+              <div class="canvas-wrap"><canvas id="expBlkCanvas" height="250"></canvas></div>
+            </div>
+            <div class="card">
+              <div class="card-header">
+                <h3>3. Associativity (4 KB, 64 B, LRU)</h3>
+                <a class="csv-link" href="/api/csv/sweep_associativity.csv">CSV ↓</a>
+              </div>
+              <div class="canvas-wrap"><canvas id="expAssocCanvas" height="250"></canvas></div>
+            </div>
+            <div class="card">
+              <div class="card-header">
+                <h3>4. Replacement Policy (4 KB, 64 B, 4-Way)</h3>
+                <a class="csv-link" href="/api/csv/sweep_replacement_policy.csv">CSV ↓</a>
+              </div>
+              <div class="canvas-wrap"><canvas id="expPolCanvas" height="250"></canvas></div>
+            </div>
+          </div>
+
+          <!-- Counter-intuitive case required by assignment Section 4 -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3>Unexpected Result: Where Higher Associativity Does Not Improve Performance</h3>
+                <p class="muted small">At 4 KB / 64 B (LRU), <strong>MatMul <code>ijk</code></strong> has a higher miss rate in Fully Associative (<strong>28.17%</strong>) than in 4-way/8-way (<strong>25.52%</strong>), and <strong>Quick Sort</strong> creeps slightly worse from 2-way (<strong>2.51%</strong>) to Fully Associative (<strong>2.67%</strong>).</p>
+              </div>
+              <a class="csv-link" href="/api/csv/sweep_associativity.csv">CSV ↓</a>
+            </div>
+            <div class="canvas-wrap"><canvas id="expUnexpectedCanvas" height="210"></canvas></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3>Experimental Data Table</h3>
+              <select id="expTableFilter" class="mini-select">
+                <option value="capacity">Capacity Sweep</option>
+                <option value="block_size">Block Size Sweep</option>
+                <option value="associativity">Associativity Sweep</option>
+                <option value="replacement_policy">Replacement Policy</option>
+              </select>
+            </div>
+            <div class="table-wrap">
+              <table id="expDataTable" class="data-table"></table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 4: TRACES -->
+        <section id="tab-traces" class="tab-panel">
+          <div class="panel-header">
+            <div>
+              <h2>Generated Memory-Access Traces</h2>
+              <p class="muted">Representative trace samples recorded from real program executions, decoded using your current cache settings.</p>
+            </div>
+          </div>
+
+          <div class="trace-layout">
+            <div class="card trace-list-card">
+              <div class="card-header"><h3>Trace Files</h3></div>
+              <div id="traceFileList" class="trace-list"></div>
+            </div>
+            <div class="card trace-detail-card">
+              <div class="card-header">
+                <div>
+                  <h3 id="traceDetailTitle">Select a trace file</h3>
+                  <span class="muted small" id="traceDetailSub"></span>
+                </div>
+                <a id="traceDownloadBtn" class="btn btn-ghost btn-xs hidden" href="#">Download .trace ↓</a>
+              </div>
+              <div id="traceMetaBox" class="meta-grid"></div>
+              <div class="table-wrap">
+                <table id="tracePreviewTable" class="data-table mono"></table>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Tooltip shared by canvas charts -->
+  <div id="chartTooltip" class="chart-tooltip hidden"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
